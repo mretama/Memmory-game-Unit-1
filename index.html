@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memorama de Vocabulario Tech</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🧠 Vocabulary Unit 1 </h1>
+    </header>
+
+    <div class="config-panel" id="config-panel">
+        <div class="config-group">
+            <label for="set-select">Pick your game:</label>
+            <select id="set-select">
+                <option value="1">Set 1 (16 palabras)</option>
+                <option value="2">Set 2 (17 palabras)</option>
+            </select>
+        </div>
+        <div class="config-group">
+            <label for="time-select">Set time:</label>
+            <select id="time-select">
+                <option value="60">1 Minute</option>
+                <option value="90" selected>1:30 Minutes</option>
+                <option value="120">2 Minutes</option>
+                <option value="180">3 Minutes</option>
+                <option value="300">5 Minutes</option>
+                <option value="0">Training (No limits)</option>
+            </select>
+        </div>
+        <button class="btn-start" onclick="startGame()">Start game</button>
+    </div>
+
+    <div class="status-bar">
+        <div class="status-item">Time: <span id="timer">--:--</span></div>
+        <div class="status-item">Moves: <span id="moves">0</span></div>
+        <div class="status-item">Matches: <span id="matches">0</span>/<span id="total-matches">0</span></div>
+    </div>
+    
+    <div class="grid" id="game-grid"></div>
+
+    <div class="overlay" id="overlay-screen">
+        <div class="overlay-title" id="overlay-title">TIME's UP</div>
+        <div class="overlay-subtitle" id="overlay-status">GAME OVER</div>
+        <div class="overlay-text" id="overlay-details"> You couldn't beat the clock on time. Trya again!</div>
+        <button class="btn-start" onclick="closeOverlay()">Start a new game</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
