@@ -119,12 +119,12 @@ function startGame() {
 
     canFlip = false;
     let countdownPreview = 5;
-    timerDisplay.innerText = `Memoriza (${countdownPreview}s)`;
+    timerDisplay.innerText = `Focus (${countdownPreview}s)`;
 
     let previewInterval = setInterval(() => {
         countdownPreview--;
         if(countdownPreview > 0) {
-            timerDisplay.innerText = `Memoriza (${countdownPreview}s)`;
+            timerDisplay.innerText = `Focus (${countdownPreview}s)`;
         } else {
             clearInterval(previewInterval);
             
@@ -207,15 +207,15 @@ function endGame(isVictory) {
     const details = document.getElementById('overlay-details');
 
     if (isVictory) {
-        title.innerText = "¡FELICIDADES!";
-        status.innerText = "¡VICTORIA!";
+        title.innerText = "CONGRATS!";
+        status.innerText = "VICTORY!";
         status.className = "overlay-subtitle overlay-success";
-        details.innerText = `Lograste encontrar todas las parejas en ${moves} movimientos${isPracticeMode ? '.' : ' faltando ' + formatTime(timeLeft) + ' en el reloj.'}`;
+        details.innerText = `You found all the matches in ${moves} moves${isPracticeMode ? '.' : ' missing ' + formatTime(timeLeft) + ' in timer .'}`;
     } else {
         title.innerText = "TIME's UP";
         status.innerText = "GAME OVER";
         status.className = "overlay-subtitle";
-        details.innerText = `Se agotó el tiempo asignado. Conseguiste ${matches} de ${currentVocabulary.length} parejas con ${moves} movimientos.`;
+        details.innerText = `Time's up you got  ${matches} of ${currentVocabulary.length} matches with ${moves} moves.`;
         
         document.querySelectorAll('.card').forEach(cardEl => {
             if(!cardEl.classList.contains('matched')) {
